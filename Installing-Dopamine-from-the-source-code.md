@@ -86,12 +86,6 @@ can either fetch the revision corresponding to a specific tag (e.g.
 (`git checkout release/v0.3.1`). Note that the `checkout` commands should be
 performed from the directory containing the cloned repository.
 
-```
-git clone https://github.com/lamyj/dopamine.git
-cd dopamine
-git checkout v0.3
-```
-
 ## Compiling Dopamine
 
 The `cmake` command might vary according to your distribution, since DCMTK might
