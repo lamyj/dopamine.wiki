@@ -78,6 +78,14 @@ python backport_centos6.py
 
 ## Getting the source
 
+The latest [stable release](https://github.com/lamyj/dopamine/releases) should
+be used. You are however free to test any tag or branch from the repository:
+after checking it out (`git clone https://github.com/lamyj/dopamine.git`), you
+can either fetch the revision corresponding to a specific tag (e.g.
+`git checkout v0.3`) or switch to a specific branch
+(`git checkout release/v0.3.1`). Note that the `checkout` commands should be
+performed from the directory containing the cloned repository.
+
 ```
 git clone https://github.com/lamyj/dopamine.git
 cd dopamine
