@@ -67,13 +67,13 @@ Dopamine:
 
 ```
 yum -y groupinstall Base "Development Tools"
+yum -y install log4cpp-devel openldap-devel qt-devel python-nose
 
 wget http://people.centos.org/tru/devtools-2/devtools-2.repo -O /etc/yum.repos.d/devtools-2.repo
-yum install devtoolset-2-gcc-c++ log4cpp-devel openldap-devel qt-devel
+yum -y install devtoolset-2-gcc-c++
 
+wget https://gist.githubusercontent.com/lamyj/ae0b2e417d12b948e563/raw/f8c078db1cdd180abd22b8a8ce6c6ca1837a08b5/backport_centos6.py
 python backport_centos6.py
-
-. /opt/rh/devtoolset-2/enable
 ```
 
 ## Getting the source
@@ -88,9 +88,17 @@ performed from the directory containing the cloned repository.
 
 ## Compiling Dopamine
 
-The `cmake` command might vary according to your distribution, since DCMTK might
-declare linkage to only a subset of its full dependencies. Add the following
-options to `cmake` (before the final `..`):
+For some distributions, the default compiler has been replaced by a newer
+version, which must be enabled before starting the compilation process. Run the
+following commands according to your distribution:
+
+* CentOS 6: `. /opt/rh/devtoolset-2/enable`
+
+Dopamine is built using CMake in a dedicated sub-directory. Should anything go
+wrong, the compiled files are separated from the source file and can be easily
+removed. The `cmake` command might vary according to your distribution, since
+DCMTK might declare linkage to only a subset of its full dependencies. Add the
+following options to `cmake` (before the final `../`):
 
 * CentOS 6: `-D CMAKE_SHARED_LINKER_FLAGS:STRING="-lpng -lxml2 -ltiff -lCharLS" -D CMAKE_EXE_LINKER_FLAGS:STRING="-lpng -lxml2 -ltiff -lCharLS -lpthread"`
 
@@ -101,18 +109,29 @@ cmake -D CMAKE_CXX_FLAGS:STRING="-std=c++0x" ../
 make
 ```
 
-You should then run the tests, which require at least a running MongoDB
-instance. If you do not have one, you can start it this way, after adjusting
-the `/some/where` path to your needs:
+You should then run the tests, which will start a MongoDB instance if none is
+currently running. If a MongoDB instance is already running, the client access
+control should be disabled.
 
-```
-mkdir -p /some/where
-/usr/bin/mongod --quiet --dbpath /some/where
-```
+The database and ports used by the test have default values of respectively
+`dopamine_test`, `11112` (for the listening port) and `11113` (for the
+destination C-MOVE port). These default values can be changed using the
+following environment variables `DOPAMINE_TEST_DATABASE`,
+`DOPAMINE_TEST_LISTENINGPORT` and `DOPAMINE_TEST_WRITINGPORT`. If you have a
+running LDAP setup that you want to test, you should define and export the
+following environment variables: `TEST_LDAP_SERVER`, `TEST_LDAP_BASE`,
+`TEST_LDAP_BIND`, `TEST_LDAP_USER`, `TEST_LDAP_PASSWORD`.
 
-From the build directory, run the tests:
+From the build directory, run the tests as such:
+
 ```
 ../tests/run_tests.sh
 ```
 
-Note that without a working LDAP setup, two tests will fail.
+The tests are considered successful if both conditions are met:
+
+* You have a working LDAP setup *and* a line stating `100% tests passed` appears
+  or without a working setup, the only two failed tests are
+  `AuthenticatorLDAP_AuthorizationTrue` and
+  `AuthenticatorLDAP_AuthorizationFalse`
+* The last line states `OK`
