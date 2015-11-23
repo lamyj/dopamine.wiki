@@ -32,12 +32,12 @@ can be installed using `apt-get`:
 
 ```
 apt-get install \
-  gcc g++ cpp swig2.0 libdcmtk2-dev dcmtk libmimetic-dev \
+  build-essential cmake libdcmtk2-dev dcmtk libmimetic-dev \
   libmongo-client-dev libcgicc5-dev python-nose libqt4-dev \
   liblog4cpp5-dev libldap2-dev libssl-dev libwrap0-dev \
   mongodb libboost-filesystem-dev libboost-system-dev \
   libboost-regex-dev libboost-random-dev libboost-thread-dev \
-  libboost-test-dev mongodb-dev
+  libboost-test-dev mongodb-dev gettext python-nose
 ```
 
 ### Debian 7
@@ -47,12 +47,12 @@ repository, otherwise the same instructions as for Debian 8 apply:
 
 ```
 apt-get install \
-  gcc g++ cpp swig2.0 libdcmtk2-dev dcmtk libmimetic-dev \
+  build-essential cmake libdcmtk2-dev dcmtk libmimetic-dev \
   libmongo-client-dev libcgicc5-dev python-nose libqt4-dev \
   liblog4cpp5-dev libldap2-dev libssl-dev libwrap0-dev \
   mongodb libboost-filesystem-dev libboost-system-dev \
   libboost-regex-dev libboost-random-dev libboost-thread-dev \
-  libboost-test-dev mongodb-dev/wheezy-backports
+  libboost-test-dev mongodb-dev/wheezy-backports gettext python-nose
 ```
 
 ### CentOS 6
