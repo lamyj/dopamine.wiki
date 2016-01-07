@@ -17,6 +17,7 @@ A typical file, with no access restriction, would look as follows:
 [dicom]
 allowed_peers = *
 port = 11112
+ae_title = MYPACS
 
 [database]
 hostname = localhost
@@ -41,6 +42,7 @@ path=/var/log/dopamine.log
 * `allowed_peers`: comma-separated list of AE Titles which are allowed to access
   the PACS or `*` to allow access to all AE Titles.
 * `port`: TCP port on which Dopamine listens.
+* `ae_title`: name of this Dopamine instance.
 
 
 ### `database` section
