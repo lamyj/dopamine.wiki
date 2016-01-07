@@ -102,5 +102,5 @@ For unrestricted access, the collection must then contain two entries:
 and
 
 ```json
-{ "service": "*", "principal_name": "", "dataset": { } }
+{ "service": "*", "principal_name": "*", "dataset": { } }
 ```
