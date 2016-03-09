@@ -53,6 +53,7 @@ path=/var/log/dopamine.log
   this database: `datasets`, `authorization`, and the two
   [GridFS](https://docs.mongodb.org/manual/core/gridfs/) collections, `fs.files`
   and `fs.chunks`.
+* `bulk_data`: optional name of the database storing the bulk data. cf. [[Splitting-storage]]
 * `indexlist`: semi-colon separated list of ta keywords for which database
   indices must be created.
 
