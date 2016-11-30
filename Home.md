@@ -4,6 +4,6 @@ Welcome to the dopamine wiki!
 
 * Installation
   * [[From source|Installing-Dopamine-from-the-source-code]]
-  * [[From packages|Installing-Dopamine-using-packages]]
+  * [[From packages|https://github.com/lamyj/packages]]
 * [[Configuration]]
 * [[Starting Dopamine|Starting-Dopamine]]
